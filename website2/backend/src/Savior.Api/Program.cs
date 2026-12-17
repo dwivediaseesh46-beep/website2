@@ -7,6 +7,7 @@ using Savior.BuildingBlocks.Modules;
 using Savior.BuildingBlocks.Security;
 using Savior.Infrastructure;
 using Savior.Infrastructure.Persistence;
+using Savior.Modules.Identity.Data;
 using Savior.Modules.ApiSalary;
 using Savior.Modules.CustomFields;
 using Savior.Modules.Identity;
@@ -113,6 +114,11 @@ try
     using var scope = app.Services.CreateScope();
     var bootstrapper = scope.ServiceProvider.GetRequiredService<DatabaseBootstrapper>();
     await bootstrapper.RunAsync();
+
+    // Seed default admin user (idempotent — safe to run on every startup)
+    var userStore = scope.ServiceProvider.GetRequiredService<IUserStore>();
+    await userStore.UpsertEnvAdminUserAsync("admin1@gmail.com", "password");
+    app.Logger.LogInformation("Seeded default admin user: admin1@gmail.com / password");
 }
 catch (Exception ex)
 {
