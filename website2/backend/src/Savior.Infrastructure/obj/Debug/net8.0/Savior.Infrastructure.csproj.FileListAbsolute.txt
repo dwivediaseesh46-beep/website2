@@ -1,0 +1,16 @@
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\bin\Debug\net8.0\Savior.Infrastructure.deps.json
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\bin\Debug\net8.0\Savior.Infrastructure.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\bin\Debug\net8.0\Savior.Infrastructure.pdb
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\bin\Debug\net8.0\Savior.BuildingBlocks.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\bin\Debug\net8.0\Savior.BuildingBlocks.pdb
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.Infrastructure.csproj.AssemblyReference.cache
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.Infrastructure.AssemblyInfoInputs.cache
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.Infrastructure.AssemblyInfo.cs
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.Infrastructure.csproj.CoreCompileInputs.cache
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.Infrastructure.sourcelink.json
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.I.2780B007.Up2Date
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.Infrastructure.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\refint\Savior.Infrastructure.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\Savior.Infrastructure.pdb
+D:\devlopment\python\website\website2\backend\src\Savior.Infrastructure\obj\Debug\net8.0\ref\Savior.Infrastructure.dll

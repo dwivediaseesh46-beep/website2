@@ -1,0 +1,10 @@
+<Project>
+  <!-- Shared defaults for every Savior project (src/* and tests/*).
+       A module project only needs its own references; TargetFramework /
+       Nullable / ImplicitUsings come from here. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

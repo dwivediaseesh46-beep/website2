@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\devlopment\\python\\website\\website2\\backend\\tests\\Savior.Tests\\Savior.Tests.csproj": {}
+  },
+  "projects": {
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Api\\Savior.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Api\\Savior.Api.csproj",
+        "projectName": "Savior.Api",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Api\\Savior.Api.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Api\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.ApiSalary\\Savior.Modules.ApiSalary.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.ApiSalary\\Savior.Modules.ApiSalary.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.CustomFields\\Savior.Modules.CustomFields.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.CustomFields\\Savior.Modules.CustomFields.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Identity\\Savior.Modules.Identity.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Identity\\Savior.Modules.Identity.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Kpi\\Savior.Modules.Kpi.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Kpi\\Savior.Modules.Kpi.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Leadership\\Savior.Modules.Leadership.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Leadership\\Savior.Modules.Leadership.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Recruitment\\Savior.Modules.Recruitment.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Recruitment\\Savior.Modules.Recruitment.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Roles\\Savior.Modules.Roles.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Roles\\Savior.Modules.Roles.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Settings\\Savior.Modules.Settings.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Settings\\Savior.Modules.Settings.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Users\\Savior.Modules.Users.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Users\\Savior.Modules.Users.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj",
+        "projectName": "Savior.BuildingBlocks",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj",
+        "projectName": "Savior.Infrastructure",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Npgsql": {
+              "target": "Package",
+              "version": "[8.0.5, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.ApiSalary\\Savior.Modules.ApiSalary.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.ApiSalary\\Savior.Modules.ApiSalary.csproj",
+        "projectName": "Savior.Modules.ApiSalary",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.ApiSalary\\Savior.Modules.ApiSalary.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.ApiSalary\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.CustomFields\\Savior.Modules.CustomFields.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.CustomFields\\Savior.Modules.CustomFields.csproj",
+        "projectName": "Savior.Modules.CustomFields",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.CustomFields\\Savior.Modules.CustomFields.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.CustomFields\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Identity\\Savior.Modules.Identity.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Identity\\Savior.Modules.Identity.csproj",
+        "projectName": "Savior.Modules.Identity",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Identity\\Savior.Modules.Identity.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Identity\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Kpi\\Savior.Modules.Kpi.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Kpi\\Savior.Modules.Kpi.csproj",
+        "projectName": "Savior.Modules.Kpi",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Kpi\\Savior.Modules.Kpi.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Kpi\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Leadership\\Savior.Modules.Leadership.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Leadership\\Savior.Modules.Leadership.csproj",
+        "projectName": "Savior.Modules.Leadership",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Leadership\\Savior.Modules.Leadership.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Leadership\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Recruitment\\Savior.Modules.Recruitment.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Recruitment\\Savior.Modules.Recruitment.csproj",
+        "projectName": "Savior.Modules.Recruitment",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Recruitment\\Savior.Modules.Recruitment.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Recruitment\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.CustomFields\\Savior.Modules.CustomFields.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.CustomFields\\Savior.Modules.CustomFields.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Roles\\Savior.Modules.Roles.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Roles\\Savior.Modules.Roles.csproj",
+        "projectName": "Savior.Modules.Roles",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Roles\\Savior.Modules.Roles.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Roles\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Settings\\Savior.Modules.Settings.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Settings\\Savior.Modules.Settings.csproj",
+        "projectName": "Savior.Modules.Settings",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Settings\\Savior.Modules.Settings.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Settings\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Users\\Savior.Modules.Users.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Users\\Savior.Modules.Users.csproj",
+        "projectName": "Savior.Modules.Users",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Users\\Savior.Modules.Users.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Users\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Identity\\Savior.Modules.Identity.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Identity\\Savior.Modules.Identity.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Roles\\Savior.Modules.Roles.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Roles\\Savior.Modules.Roles.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\devlopment\\python\\website\\website2\\backend\\tests\\Savior.Tests\\Savior.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\devlopment\\python\\website\\website2\\backend\\tests\\Savior.Tests\\Savior.Tests.csproj",
+        "projectName": "Savior.Tests",
+        "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\tests\\Savior.Tests\\Savior.Tests.csproj",
+        "packagesPath": "C:\\Users\\Aseesh Kumar\\.nuget\\packages\\",
+        "outputPath": "D:\\devlopment\\python\\website\\website2\\backend\\tests\\Savior.Tests\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Aseesh Kumar\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Api\\Savior.Api.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Api\\Savior.Api.csproj"
+              },
+              "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
+                "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.8.0, )"
+            },
+            "coverlet.collector": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "xunit": {
+              "target": "Package",
+              "version": "[2.5.3, )"
+            },
+            "xunit.runner.visualstudio": {
+              "target": "Package",
+              "version": "[2.5.3, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

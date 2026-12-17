@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Savior.BuildingBlocks\Savior.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\Savior.Infrastructure\Savior.Infrastructure.csproj" />
+    <ProjectReference Include="..\Savior.Modules.Identity\Savior.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Savior.Modules.Roles\Savior.Modules.Roles.csproj" />
+    <ProjectReference Include="..\Savior.Modules.Users\Savior.Modules.Users.csproj" />
+    <ProjectReference Include="..\Savior.Modules.Settings\Savior.Modules.Settings.csproj" />
+    <ProjectReference Include="..\Savior.Modules.Leadership\Savior.Modules.Leadership.csproj" />
+    <ProjectReference Include="..\Savior.Modules.CustomFields\Savior.Modules.CustomFields.csproj" />
+    <ProjectReference Include="..\Savior.Modules.Recruitment\Savior.Modules.Recruitment.csproj" />
+    <ProjectReference Include="..\Savior.Modules.Kpi\Savior.Modules.Kpi.csproj" />
+    <ProjectReference Include="..\Savior.Modules.ApiSalary\Savior.Modules.ApiSalary.csproj" />
+  </ItemGroup>
+</Project>

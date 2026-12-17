@@ -1,0 +1,8 @@
+{
+  // Tailwind CSS v4 (@tailwindcss/vite) processes @theme/@utility at build
+  // time; VS Code's built-in CSS linter flags them as unknown at-rules.
+  // Ignore that false positive for this workspace.
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore"
+}
