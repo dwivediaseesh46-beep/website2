@@ -1,4 +1,4 @@
-using Npgsql;
+﻿using Npgsql;
 using Savior.BuildingBlocks.Auditing;
 using Savior.BuildingBlocks.Common;
 using Savior.BuildingBlocks.Security;
@@ -49,7 +49,7 @@ public sealed class UserRepository : IUserStore
         await using var command = connection.CreateCommand();
         command.CommandText = $"""
             SELECT {UserColumns}, password_hash FROM users
-            WHERE (lower(email) = @p1 OR lower(username) = @p1) AND deleted_at IS NULL
+            WHERE (lower(email) = $1 OR lower(username) = $1) AND deleted_at IS NULL
             """;
         command.Parameters.Add(new NpgsqlParameter("p1", normalized));
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
@@ -69,7 +69,7 @@ public sealed class UserRepository : IUserStore
     {
         await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
-        command.CommandText = $"SELECT {UserColumns} FROM users WHERE id = @p1 AND deleted_at IS NULL";
+        command.CommandText = $"SELECT {UserColumns} FROM users WHERE id = $1 AND deleted_at IS NULL";
         command.Parameters.Add(new NpgsqlParameter("p1", Guid.Parse(id)));
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         return await reader.ReadAsync(cancellationToken) ? ReadUser(reader) : null;
@@ -82,7 +82,7 @@ public sealed class UserRepository : IUserStore
         await using var command = connection.CreateCommand();
         command.CommandText = $"""
             SELECT {UserColumns} FROM users
-            WHERE deleted_at IS NULL AND tenant_id = @p1 ORDER BY created_at DESC
+            WHERE deleted_at IS NULL AND tenant_id = $1 ORDER BY created_at DESC
             """;
         command.Parameters.Add(new NpgsqlParameter("p1", tenantId));
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
@@ -92,14 +92,14 @@ public sealed class UserRepository : IUserStore
     }
 
     public Task<int> CountAdminsAsync(CancellationToken ct = default) =>
-        CountAsync("SELECT COUNT(*) FROM users WHERE role IN (@p1, @p2) AND deleted_at IS NULL",
+        CountAsync("SELECT COUNT(*) FROM users WHERE role IN ($1, $2) AND deleted_at IS NULL",
             new NpgsqlParameter("1", AppRole.TenantAdmin), new NpgsqlParameter("2", AppRole.Admin), ct);
 
     public Task<int> CountUsersAsync(CancellationToken ct = default) =>
         CountAsync("SELECT COUNT(*) FROM users WHERE deleted_at IS NULL", null, null, ct);
 
     public Task<int> CountTenantAdminsAsync(CancellationToken ct = default) =>
-        CountAsync("SELECT COUNT(*) FROM users WHERE role = @p1 AND deleted_at IS NULL",
+        CountAsync("SELECT COUNT(*) FROM users WHERE role = $1 AND deleted_at IS NULL",
             new NpgsqlParameter("1", AppRole.TenantAdmin), null, ct);
 
     private async Task<int> CountAsync(string sql, NpgsqlParameter? p1, NpgsqlParameter? p2, CancellationToken ct)
@@ -132,7 +132,7 @@ public sealed class UserRepository : IUserStore
         command.CommandText = """
             INSERT INTO users (id, username, email, full_name, department, role, profile_type, password_hash,
                 tenant_id, created_id, updated_id, created_date, updated_date, created_at)
-            VALUES (@p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p10, @p11, @p11, @p12)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $10, $11, $11, $12)
             """;
         command.Parameters.Add(new NpgsqlParameter("p1", Guid.Parse(id)));
         command.Parameters.Add(new NpgsqlParameter("p2", username));
@@ -180,9 +180,9 @@ public sealed class UserRepository : IUserStore
         await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            UPDATE users SET full_name = @p1, department = @p2, role = @p3, profile_type = @p4,
-                updated_id = @p5, updated_date = @p6
-            WHERE id = @p7 AND deleted_at IS NULL
+            UPDATE users SET full_name = $1, department = $2, role = $3, profile_type = $4,
+                updated_id = $5, updated_date = $6
+            WHERE id = $7 AND deleted_at IS NULL
             """;
         command.Parameters.Add(new NpgsqlParameter("p1", nextFullName));
         command.Parameters.Add(new NpgsqlParameter("p2", nextDepartment));
@@ -224,7 +224,7 @@ public sealed class UserRepository : IUserStore
         var nextProfile = profileType ?? existing.ProfileType;
         await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
-        command.CommandText = "UPDATE users SET password_hash = @p1, role = @p2, profile_type = @p3 WHERE id = @p4";
+        command.CommandText = "UPDATE users SET password_hash = $1, role = $2, profile_type = $3 WHERE id = $4";
         command.Parameters.Add(new NpgsqlParameter("p1", ScryptKdf.HashPassword(password)));
         command.Parameters.Add(new NpgsqlParameter("p2", nextRole));
         command.Parameters.Add(new NpgsqlParameter("p3", nextProfile));
@@ -252,7 +252,7 @@ public sealed class UserRepository : IUserStore
         {
             await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
             await using var command = connection.CreateCommand();
-            command.CommandText = "UPDATE users SET role = @p1, profile_type = @p2, password_hash = @p3 WHERE id = @p4";
+            command.CommandText = "UPDATE users SET role = $1, profile_type = $2, password_hash = $3 WHERE id = $4";
             command.Parameters.Add(new NpgsqlParameter("p1", AppRole.TenantAdmin));
             command.Parameters.Add(new NpgsqlParameter("p2", UserProfileType.Staff));
             command.Parameters.Add(new NpgsqlParameter("p3", ScryptKdf.HashPassword(password)));
@@ -282,8 +282,8 @@ public sealed class UserRepository : IUserStore
         await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            UPDATE users SET deleted_at = now(), updated_id = @p2, updated_date = @p3
-            WHERE id = @p1 AND deleted_at IS NULL
+            UPDATE users SET deleted_at = now(), updated_id = $2, updated_date = $3
+            WHERE id = $1 AND deleted_at IS NULL
             """;
         command.Parameters.Add(new NpgsqlParameter("p1", Guid.Parse(id)));
         command.Parameters.Add(new NpgsqlParameter("p2", actorId));
