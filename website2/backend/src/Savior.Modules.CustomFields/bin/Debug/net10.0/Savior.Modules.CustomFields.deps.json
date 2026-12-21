@@ -1,0 +1,70 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Savior.Modules.CustomFields/1.0.0": {
+        "dependencies": {
+          "Savior.BuildingBlocks": "1.0.0",
+          "Savior.Infrastructure": "1.0.0"
+        },
+        "runtime": {
+          "Savior.Modules.CustomFields.dll": {}
+        }
+      },
+      "Npgsql/8.0.5": {
+        "runtime": {
+          "lib/net8.0/Npgsql.dll": {
+            "assemblyVersion": "8.0.5.0",
+            "fileVersion": "8.0.5.0"
+          }
+        }
+      },
+      "Savior.BuildingBlocks/1.0.0": {
+        "runtime": {
+          "Savior.BuildingBlocks.dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "Savior.Infrastructure/1.0.0": {
+        "dependencies": {
+          "Npgsql": "8.0.5",
+          "Savior.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "Savior.Infrastructure.dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Savior.Modules.CustomFields/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Npgsql/8.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zRG5V8cyeZLpzJlKzFKjEwkRMYIYnHWJvEor2lWXeccS2E1G2nIWYYhnukB51iz5XsWSVEtqg3AxTWM0QJ6vfg==",
+      "path": "npgsql/8.0.5",
+      "hashPath": "npgsql.8.0.5.nupkg.sha512"
+    },
+    "Savior.BuildingBlocks/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Savior.Infrastructure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

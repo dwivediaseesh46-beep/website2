@@ -52,7 +52,7 @@ public sealed class CreateKpiResultRequest
     public decimal TargetValue { get; set; }
 }
 
-public sealed class KpiService
+public sealed partial class KpiService
 {
     private readonly IKpiStore _store;
     private readonly IAuditWriter _audit;

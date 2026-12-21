@@ -1,0 +1,32 @@
+# HRMS Backend Configuration (non-secret)
+# This file is NOT encrypted (.enc) and must NOT contain secrets.
+# Secrets live in .env and OpenBao only.
+
+frontend:
+  name: savior-api
+  version: "1.0.0"
+  service: saviorfrontend
+
+iam:
+  url: http://localhost:8080/realms/hrms
+  client_id: hrms
+  scope: openid profile email roles organization
+
+# Initial employee user credentials (for first-time user provisioning)
+initial_user:
+  username: employee@hrms.local
+  password: change-me
+
+certificates:
+  ca_cert:
+    path: backend/certs/ca.crt
+    name: root
+  intermediate_cert:
+    path: backend/certs/ica.crt
+    name: ica
+  client_cert:
+    path: backend/certs/client.crt
+    name: client
+  client_key:
+    path: backend/certs/client.key
+    name: client-key

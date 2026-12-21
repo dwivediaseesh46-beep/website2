@@ -2,6 +2,7 @@ using Npgsql;
 using Savior.BuildingBlocks.Common;
 using Savior.BuildingBlocks.Tenancy;
 using Savior.Infrastructure.Persistence;
+using Savior.Modules.Common.Data;
 using Savior.Modules.Roles.Domain;
 
 namespace Savior.Modules.Roles.Data;
@@ -26,7 +27,7 @@ public interface IRoleStore
         CancellationToken cancellationToken = default);
 }
 
-public sealed class RoleRepository : IRoleStore, IRoleCatalog
+public sealed class RoleRepository : GenericRepository, IRoleStore, IRoleCatalog
 {
     private const string RoleSelect = """
         SELECT r.id, r.code, r.label, r.description, r.is_system, r.is_active,
@@ -35,32 +36,23 @@ public sealed class RoleRepository : IRoleStore, IRoleCatalog
         FROM roles r
         """;
 
-    private readonly IDatabaseConnectionFactory _factory;
-
-    public RoleRepository(IDatabaseConnectionFactory factory) => _factory = factory;
+    public RoleRepository(IDatabaseConnectionFactory factory) : base(factory) { }
 
     public async Task<bool> IsUsableAsync(string code, string tenantId, CancellationToken cancellationToken = default)
     {
-        await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
-        await using var command = connection.CreateCommand();
-        command.CommandText = """
+        var sql = """
             SELECT EXISTS(SELECT 1 FROM roles
                           WHERE lower(code) = lower(@p1) AND tenant_id = @p2 AND is_active AND deleted_at IS NULL)
             """;
-        command.Parameters.Add(new NpgsqlParameter("p1", code.Trim()));
-        command.Parameters.Add(new NpgsqlParameter("p2", TenantContext.TenantOrDefault(tenantId)));
-        var result = await command.ExecuteScalarAsync(cancellationToken);
-        return result is true;
+        await using var reader = await ExecuteReaderAsync(sql, new NpgsqlParameter("p1", code.Trim()), new NpgsqlParameter("p2", TenantContext.TenantOrDefault(tenantId)));
+        return await reader.ReadAsync(cancellationToken) ? reader.GetBoolean(0) : false;
     }
 
     public async Task<List<DbRole>> ListAsync(string tenantId, CancellationToken cancellationToken = default)
     {
         var roles = new List<DbRole>();
-        await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
-        await using var command = connection.CreateCommand();
-        command.CommandText = RoleSelect + " WHERE r.deleted_at IS NULL AND r.tenant_id = @p1 ORDER BY r.is_system DESC, r.code ASC";
-        command.Parameters.Add(new NpgsqlParameter("p1", tenantId));
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var sql = RoleSelect + " WHERE r.deleted_at IS NULL AND r.tenant_id = @p1 ORDER BY r.is_system DESC, r.code ASC";
+        await using var reader = await ExecuteReaderAsync(sql, new NpgsqlParameter("p1", tenantId));
         while (await reader.ReadAsync(cancellationToken))
             roles.Add(ReadRole(reader));
         return roles;
@@ -69,23 +61,15 @@ public sealed class RoleRepository : IRoleStore, IRoleCatalog
     public async Task<DbRole?> GetByIdAsync(string id, string tenantId, CancellationToken cancellationToken = default)
     {
         if (!Guid.TryParse(id, out var guid)) return null;
-        await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
-        await using var command = connection.CreateCommand();
-        command.CommandText = RoleSelect + " WHERE r.id = @p1 AND r.tenant_id = @p2 AND r.deleted_at IS NULL";
-        command.Parameters.Add(new NpgsqlParameter("p1", guid));
-        command.Parameters.Add(new NpgsqlParameter("p2", TenantContext.TenantOrDefault(tenantId)));
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var sql = RoleSelect + " WHERE r.id = @p1 AND r.tenant_id = @p2 AND r.deleted_at IS NULL";
+        await using var reader = await ExecuteReaderAsync(sql, new NpgsqlParameter("p1", guid), new NpgsqlParameter("p2", TenantContext.TenantOrDefault(tenantId)));
         return await reader.ReadAsync(cancellationToken) ? ReadRole(reader) : null;
     }
 
     public async Task<(string Id, bool IsDeleted)?> FindByCodeAsync(string code, string tenantId, CancellationToken cancellationToken = default)
     {
-        await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
-        await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT id, deleted_at IS NOT NULL FROM roles WHERE lower(code) = @p1 AND tenant_id = @p2";
-        command.Parameters.Add(new NpgsqlParameter("p1", code));
-        command.Parameters.Add(new NpgsqlParameter("p2", tenantId));
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var sql = "SELECT id, deleted_at IS NOT NULL FROM roles WHERE lower(code) = @p1 AND tenant_id = @p2";
+        await using var reader = await ExecuteReaderAsync(sql, new NpgsqlParameter("p1", code), new NpgsqlParameter("p2", tenantId));
         if (!await reader.ReadAsync(cancellationToken)) return null;
         return (reader.GetGuid(0).ToString(), reader.GetBoolean(1));
     }
@@ -93,79 +77,55 @@ public sealed class RoleRepository : IRoleStore, IRoleCatalog
     public async Task CreateAsync(string id, string code, string label, string description, string tenantId, string actorId,
         DateTimeOffset now, string nowText, CancellationToken cancellationToken = default)
     {
-        await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
-        await using var command = connection.CreateCommand();
-        command.CommandText = """
+        var sql = """
             INSERT INTO roles (id, code, label, description, is_system, is_active,
                 tenant_id, created_id, updated_id, created_date, updated_date, created_at, updated_at)
             VALUES (@p1, @p2, @p3, @p4, false, true, @p5, @p6, @p6, @p7, @p7, @p8, @p8)
             """;
-        command.Parameters.Add(new NpgsqlParameter("p1", Guid.Parse(id)));
-        command.Parameters.Add(new NpgsqlParameter("p2", code));
-        command.Parameters.Add(new NpgsqlParameter("p3", label));
-        command.Parameters.Add(new NpgsqlParameter("p4", description));
-        command.Parameters.Add(new NpgsqlParameter("p5", tenantId));
-        command.Parameters.Add(new NpgsqlParameter("p6", actorId));
-        command.Parameters.Add(new NpgsqlParameter("p7", now));
-        command.Parameters.Add(new NpgsqlParameter("p8", nowText));
-        await command.ExecuteNonQueryAsync(cancellationToken);
+        await ExecuteNonQueryAsync(sql, new NpgsqlParameter("p1", Guid.Parse(id)),
+            new NpgsqlParameter("p2", code), new NpgsqlParameter("p3", label), new NpgsqlParameter("p4", description),
+            new NpgsqlParameter("p5", tenantId), new NpgsqlParameter("p6", actorId),
+            new NpgsqlParameter("p7", now), new NpgsqlParameter("p8", nowText));
     }
 
     public async Task RestoreAsync(string id, string label, string description, string actorId, DateTimeOffset now, string nowText,
         CancellationToken cancellationToken = default)
     {
-        await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
-        await using var command = connection.CreateCommand();
-        command.CommandText = """
+        var sql = """
             UPDATE roles SET label = @p2, description = @p3, is_active = true, deleted_at = NULL,
                 updated_id = @p4, updated_date = @p5, updated_at = @p6
             WHERE id = @p1
             """;
-        command.Parameters.Add(new NpgsqlParameter("p1", Guid.Parse(id)));
-        command.Parameters.Add(new NpgsqlParameter("p2", label));
-        command.Parameters.Add(new NpgsqlParameter("p3", description));
-        command.Parameters.Add(new NpgsqlParameter("p4", actorId));
-        command.Parameters.Add(new NpgsqlParameter("p5", now));
-        command.Parameters.Add(new NpgsqlParameter("p6", nowText));
-        await command.ExecuteNonQueryAsync(cancellationToken);
+        await ExecuteNonQueryAsync(sql, new NpgsqlParameter("p1", Guid.Parse(id)),
+            new NpgsqlParameter("p2", label), new NpgsqlParameter("p3", description),
+            new NpgsqlParameter("p4", actorId), new NpgsqlParameter("p5", now), new NpgsqlParameter("p6", nowText));
     }
 
     public async Task UpdateAsync(string id, string label, string description, bool isActive, string actorId, DateTimeOffset now, string nowText,
         string tenantId, CancellationToken cancellationToken = default)
     {
-        await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
-        await using var command = connection.CreateCommand();
-        command.CommandText = """
+        var sql = """
             UPDATE roles SET label = @p2, description = @p3, is_active = @p4,
                 updated_id = @p5, updated_date = @p6, updated_at = @p7
             WHERE id = @p1 AND tenant_id = @p8 AND deleted_at IS NULL
             """;
-        command.Parameters.Add(new NpgsqlParameter("p1", Guid.Parse(id)));
-        command.Parameters.Add(new NpgsqlParameter("p2", label));
-        command.Parameters.Add(new NpgsqlParameter("p3", description));
-        command.Parameters.Add(new NpgsqlParameter("p4", isActive));
-        command.Parameters.Add(new NpgsqlParameter("p5", actorId));
-        command.Parameters.Add(new NpgsqlParameter("p6", now));
-        command.Parameters.Add(new NpgsqlParameter("p7", nowText));
-        command.Parameters.Add(new NpgsqlParameter("p8", tenantId));
-        await command.ExecuteNonQueryAsync(cancellationToken);
+        await ExecuteNonQueryAsync(sql, new NpgsqlParameter("p1", Guid.Parse(id)),
+            new NpgsqlParameter("p2", label), new NpgsqlParameter("p3", description),
+            new NpgsqlParameter("p4", isActive), new NpgsqlParameter("p5", actorId),
+            new NpgsqlParameter("p6", now), new NpgsqlParameter("p7", nowText),
+            new NpgsqlParameter("p8", tenantId));
     }
 
     public async Task SoftDeleteAsync(string id, string actorId, DateTimeOffset now, string nowText, string tenantId,
         CancellationToken cancellationToken = default)
     {
-        await using var connection = await _factory.OpenConnectionAsync(cancellationToken);
-        await using var command = connection.CreateCommand();
-        command.CommandText = """
+        var sql = """
             UPDATE roles SET deleted_at = now(), updated_id = @p2, updated_date = @p3, updated_at = @p4
             WHERE id = @p1 AND tenant_id = @p5 AND deleted_at IS NULL
             """;
-        command.Parameters.Add(new NpgsqlParameter("p1", Guid.Parse(id)));
-        command.Parameters.Add(new NpgsqlParameter("p2", actorId));
-        command.Parameters.Add(new NpgsqlParameter("p3", now));
-        command.Parameters.Add(new NpgsqlParameter("p4", nowText));
-        command.Parameters.Add(new NpgsqlParameter("p5", tenantId));
-        await command.ExecuteNonQueryAsync(cancellationToken);
+        await ExecuteNonQueryAsync(sql, new NpgsqlParameter("p1", Guid.Parse(id)),
+            new NpgsqlParameter("p2", actorId), new NpgsqlParameter("p3", now), new NpgsqlParameter("p4", nowText),
+            new NpgsqlParameter("p5", tenantId));
     }
 
     private static DbRole ReadRole(NpgsqlDataReader reader) => new()

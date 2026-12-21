@@ -27,6 +27,9 @@ function PageSkeleton() {
   );
 }
 import { enabledModules, candidatePaths } from './modules/registry';
+import { LoginHub } from './auth/LoginHub';
+import { AuthCallback } from './auth/AuthCallback';
+import { PortalRoute } from './auth/PortalRoute';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -52,6 +55,8 @@ function RoleRedirect() {
   const location = useLocation();
 
   useEffect(() => {
+    // Unauthenticated users on /employee-zone let the page itself trigger
+    // the hrms portal sign-in redirect (Keycloak login page), not /login.
     if (!currentUser || location.pathname === '/login') return;
     const role = currentUser.role;
     const profile = currentUser.profileType;
@@ -110,6 +115,9 @@ function AppRoutes() {
         >
           <Suspense fallback={null}>
             <Routes>
+              <Route path="/login" element={<LoginHub />} />
+              <Route path="/callback" element={<AuthCallback />} />
+              <Route path="/:portal/dashboard" element={<PortalRoute />} />
               {enabledModules()
                 .filter((m) => m.component)
                 .map((m) => {

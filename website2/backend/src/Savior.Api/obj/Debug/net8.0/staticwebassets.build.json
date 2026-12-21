@@ -1,11 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "/EqQ/L4kXC/eQ1cW0leqj175A3LiR5OFJnJnz8B4Wi0=",
-  "Source": "Savior.Api",
-  "BasePath": "_content/Savior.Api",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
-}
+{"Version":1,"Hash":"eT607C/snA8YI3E1tQqM7LP/Q4EbthOhBZz7WRvbRxs=","Source":"Savior.Api","BasePath":"/","Mode":"Root","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}

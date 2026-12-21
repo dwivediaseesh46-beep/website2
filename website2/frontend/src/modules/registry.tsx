@@ -112,8 +112,9 @@ export const MODULES: AppModule[] = [
   { id: 'employee-zone', path: '/employee-zone', access: 'any', component: page(() => import('../pages/EmployeeZonePage'), 'EmployeeZonePage'), marketingMenus: ['company'], menuOrders: { company: 30 }, mobileMenu: true, mobileOrder: 80, label: 'Employee Zone', desc: 'Staff portal, media hub & HR workbench' },
   { id: 'visitor-pass', path: '/visitor-pass', access: 'visitor', component: page(() => import('../pages/VisitorPassPortalPage'), 'VisitorPassPortalPage'), marketingMenus: ['contact'], menuOrders: { contact: 30 }, mobileMenu: true, mobileOrder: 140, mobileLabel: 'Visitor Pass', label: 'Visitor Pass Portal', desc: 'Visitor pass entry form & visitor sign-in', forms: [
       { id: 'visitor-request', label: 'Visitor Pass Request Form' },
-      { id: 'visitor-confirm', label: 'Visitor Confirmation Form' },
+      { id: 'visitor-confirm', label: 'Visitor Confirmation Form' }
     ] },
+  { id: 'callback', path: '/callback', access: 'public', component: page(() => import('../auth/AuthCallback'), 'AuthCallback') },
   { id: 'crm', path: '/crm', access: 'customer', component: page(() => import('../pages/CRMPage'), 'CRMPage') },
   { id: 'customer-portal', path: '/customer', access: 'public', component: page(() => import('../pages/CustomerPortalPage'), 'CustomerPortalPage'), marketingMenus: ['contact'], menuOrders: { contact: 20 }, mobileMenu: true, mobileOrder: 130, label: 'Customer Portal', desc: 'Customer registration & customer sign-in', crmLabel: 'Customer Portal', forms: [{ id: 'customer-register', label: 'Customer Registration Form' }] },
   { id: 'vendor-portal', path: '/vendor', access: 'public', component: page(() => import('../pages/VendorPortalPage'), 'VendorPortalPage'), marketingMenus: ['contact'], menuOrders: { contact: 10 }, mobileMenu: true, mobileOrder: 120, label: 'Vendor Portal', desc: 'Vendor registration & vendor login', crmLabel: 'Vendor Portal' },
@@ -165,6 +166,11 @@ export const MODULES: AppModule[] = [
       { id: 'salary-component', label: 'Salary Component Form' },
       { id: 'payroll-run', label: 'Payroll Run Form' }
     ]
+  },
+  {
+    id: 'employee-zone-media', path: '/employee-zone', access: 'ops', opsGroup: 'administration', order: 80,
+    label: 'Employee Zone Media', desc: 'Employee media gallery — upload, view & manage staff photos & videos',
+    component: page(() => import('../pages/EmployeeZonePage'), 'EmployeeZonePage'),
   },
 
   // ---------------------------------------------------------- Ops: Recruitment Operations

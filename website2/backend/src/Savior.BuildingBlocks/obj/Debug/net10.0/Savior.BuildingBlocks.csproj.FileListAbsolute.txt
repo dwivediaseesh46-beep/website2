@@ -1,0 +1,12 @@
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\bin\Debug\net10.0\Savior.BuildingBlocks.deps.json
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\bin\Debug\net10.0\Savior.BuildingBlocks.dll
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\bin\Debug\net10.0\Savior.BuildingBlocks.pdb
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\Savior.BuildingBlocks.GeneratedMSBuildEditorConfig.editorconfig
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\Savior.BuildingBlocks.AssemblyInfoInputs.cache
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\Savior.BuildingBlocks.AssemblyInfo.cs
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\Savior.BuildingBlocks.csproj.CoreCompileInputs.cache
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\Savior.BuildingBlocks.sourcelink.json
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\Savior.BuildingBlocks.dll
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\refint\Savior.BuildingBlocks.dll
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\Savior.BuildingBlocks.pdb
+D:\devlopment\python\website\website2\backend\src\Savior.BuildingBlocks\obj\Debug\net10.0\ref\Savior.BuildingBlocks.dll

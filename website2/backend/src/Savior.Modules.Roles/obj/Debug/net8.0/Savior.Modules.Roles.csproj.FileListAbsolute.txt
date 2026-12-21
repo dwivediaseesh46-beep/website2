@@ -16,3 +16,5 @@ D:\devlopment\python\website\website2\backend\src\Savior.Modules.Roles\obj\Debug
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Roles\obj\Debug\net8.0\refint\Savior.Modules.Roles.dll
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Roles\obj\Debug\net8.0\Savior.Modules.Roles.pdb
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Roles\obj\Debug\net8.0\ref\Savior.Modules.Roles.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Roles\bin\Debug\net8.0\Savior.Modules.Common.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Roles\bin\Debug\net8.0\Savior.Modules.Common.pdb

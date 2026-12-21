@@ -1,0 +1,6 @@
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Visitors\obj\Debug\net8.0\Savior.Modules.Visitors.csproj.AssemblyReference.cache
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Visitors\obj\Debug\net8.0\Savior.Modules.Visitors.GeneratedMSBuildEditorConfig.editorconfig
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Visitors\obj\Debug\net8.0\Savior.Modules.Visitors.AssemblyInfoInputs.cache
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Visitors\obj\Debug\net8.0\Savior.Modules.Visitors.AssemblyInfo.cs
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Visitors\obj\Debug\net8.0\Savior.Modules.Visitors.csproj.CoreCompileInputs.cache
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Visitors\obj\Debug\net8.0\Savior.Modules.Visitors.sourcelink.json

@@ -16,3 +16,5 @@ D:\devlopment\python\website\website2\backend\src\Savior.Modules.Settings\obj\De
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Settings\obj\Debug\net8.0\refint\Savior.Modules.Settings.dll
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Settings\obj\Debug\net8.0\Savior.Modules.Settings.pdb
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Settings\obj\Debug\net8.0\ref\Savior.Modules.Settings.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Settings\bin\Debug\net8.0\Savior.Modules.Common.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Settings\bin\Debug\net8.0\Savior.Modules.Common.pdb

@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net8.0": {
       "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.0": {
@@ -79,6 +79,23 @@
         "runtime": {
           "bin/placeholder/Savior.Infrastructure.dll": {}
         }
+      },
+      "Savior.Modules.Common/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Npgsql": "8.0.5",
+          "Savior.Infrastructure": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Savior.Modules.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Savior.Modules.Common.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       }
     }
   },
@@ -220,12 +237,18 @@
       "type": "project",
       "path": "../Savior.Infrastructure/Savior.Infrastructure.csproj",
       "msbuildProject": "../Savior.Infrastructure/Savior.Infrastructure.csproj"
+    },
+    "Savior.Modules.Common/1.0.0": {
+      "type": "project",
+      "path": "../Savior.Modules.Common/Savior.Modules.Common.csproj",
+      "msbuildProject": "../Savior.Modules.Common/Savior.Modules.Common.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net8.0": [
       "Savior.BuildingBlocks >= 1.0.0",
-      "Savior.Infrastructure >= 1.0.0"
+      "Savior.Infrastructure >= 1.0.0",
+      "Savior.Modules.Common >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -251,6 +274,7 @@
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "projectReferences": {
             "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.BuildingBlocks\\Savior.BuildingBlocks.csproj": {
@@ -258,6 +282,9 @@
             },
             "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj": {
               "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Infrastructure\\Savior.Infrastructure.csproj"
+            },
+            "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Common\\Savior.Modules.Common.csproj": {
+              "projectPath": "D:\\devlopment\\python\\website\\website2\\backend\\src\\Savior.Modules.Common\\Savior.Modules.Common.csproj"
             }
           }
         }
@@ -271,10 +298,12 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net8.0": {
+        "framework": "net8.0",
         "targetAlias": "net8.0",
         "imports": [
           "net461",
@@ -295,7 +324,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

@@ -10,7 +10,7 @@
     <ProjectReference Include="..\Savior.Infrastructure\Savior.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Scripts\*.sql" />
+    <None Include="Scripts\*.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
 

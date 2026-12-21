@@ -16,6 +16,7 @@
     <ProjectReference Include="..\Savior.Modules.Recruitment\Savior.Modules.Recruitment.csproj" />
     <ProjectReference Include="..\Savior.Modules.Kpi\Savior.Modules.Kpi.csproj" />
     <ProjectReference Include="..\Savior.Modules.ApiSalary\Savior.Modules.ApiSalary.csproj" />
+    <ProjectReference Include="..\Savior.Modules.EmployeeZone\Savior.Modules.EmployeeZone.csproj" />
   </ItemGroup>
 </Project>
 

@@ -18,3 +18,5 @@ D:\devlopment\python\website\website2\backend\src\Savior.Modules.Recruitment\obj
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Recruitment\obj\Debug\net8.0\refint\Savior.Modules.Recruitment.dll
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Recruitment\obj\Debug\net8.0\Savior.Modules.Recruitment.pdb
 D:\devlopment\python\website\website2\backend\src\Savior.Modules.Recruitment\obj\Debug\net8.0\ref\Savior.Modules.Recruitment.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Recruitment\bin\Debug\net8.0\Savior.Modules.Common.dll
+D:\devlopment\python\website\website2\backend\src\Savior.Modules.Recruitment\bin\Debug\net8.0\Savior.Modules.Common.pdb

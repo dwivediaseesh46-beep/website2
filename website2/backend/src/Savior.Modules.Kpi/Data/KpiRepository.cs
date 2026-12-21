@@ -23,9 +23,53 @@ public interface IKpiStore
     Task<List<KpiResult>> ListResultsAsync(string tenantId, string? metricId = null, string? period = null, CancellationToken cancellationToken = default);
     Task<KpiResult?> GetResultAsync(string id, string tenantId, CancellationToken cancellationToken = default);
     Task<KpiResult> CreateResultAsync(KpiResult result, string actorId, CancellationToken cancellationToken = default);
+
+    // Appraisal cycles
+    Task<List<AppraisalCycle>> ListAppraisalCyclesAsync(string tenantId, bool includeInactive = false, CancellationToken cancellationToken = default);
+    Task<AppraisalCycle?> GetAppraisalCycleAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Competency frameworks
+    Task<List<CompetencyFramework>> ListCompetencyFrameworksAsync(string tenantId, bool includeInactive = false, CancellationToken cancellationToken = default);
+    Task<CompetencyFramework?> GetCompetencyFrameworkAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Competencies
+    Task<List<Competency>> ListCompetenciesAsync(string tenantId, string? frameworkId = null, CancellationToken cancellationToken = default);
+    Task<Competency?> GetCompetencyAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Competency levels
+    Task<List<CompetencyLevel>> ListCompetencyLevelsAsync(string tenantId, string competencyId, CancellationToken cancellationToken = default);
+    Task<CompetencyLevel?> GetCompetencyLevelAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Rating scales
+    Task<List<RatingScale>> ListRatingScalesAsync(string tenantId, bool includeInactive = false, CancellationToken cancellationToken = default);
+    Task<RatingScale?> GetRatingScaleAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Rating scale levels
+    Task<List<RatingScaleLevel>> ListRatingScaleLevelsAsync(string tenantId, string scaleId, CancellationToken cancellationToken = default);
+    Task<RatingScaleLevel?> GetRatingScaleLevelAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Appraisal templates
+    Task<List<AppraisalTemplate>> ListAppraisalTemplatesAsync(string tenantId, bool includeInactive = false, CancellationToken cancellationToken = default);
+    Task<AppraisalTemplate?> GetAppraisalTemplateAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Appraisals
+    Task<List<Appraisal>> ListAppraisalsAsync(string tenantId, string? cycleId = null, string? employeeId = null, CancellationToken cancellationToken = default);
+    Task<Appraisal?> GetAppraisalAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Appraisal feedback
+    Task<List<AppraisalFeedback>> ListAppraisalFeedbackAsync(string tenantId, string appraisalId, CancellationToken cancellationToken = default);
+    Task<AppraisalFeedback?> GetAppraisalFeedbackAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Appraisal goals
+    Task<List<AppraisalGoal>> ListAppraisalGoalsAsync(string tenantId, string appraisalId, CancellationToken cancellationToken = default);
+    Task<AppraisalGoal?> GetAppraisalGoalAsync(string id, string tenantId, CancellationToken cancellationToken = default);
+
+    // Calibration sessions
+    Task<List<CalibrationSession>> ListCalibrationSessionsAsync(string tenantId, string cycleId, CancellationToken cancellationToken = default);
+    Task<CalibrationSession?> GetCalibrationSessionAsync(string id, string tenantId, CancellationToken cancellationToken = default);
 }
 
-public sealed class KpiRepository : IKpiStore
+public sealed partial class KpiRepository : IKpiStore
 {
     private const string MetricSelect = """
         SELECT id, code, name, description, formula, target_type, unit, is_active,

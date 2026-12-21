@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Savior.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b0ee83cd670fe8569ff26f7e20e077bf816098dc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d04f5b74bd1c6132986f13dac436c9c3df3d2892")]
 [assembly: System.Reflection.AssemblyProductAttribute("Savior.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Savior.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

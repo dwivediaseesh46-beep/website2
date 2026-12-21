@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Savior.Modules.Common\Savior.Modules.Common.csproj" />
     <ProjectReference Include="..\Savior.BuildingBlocks\Savior.BuildingBlocks.csproj" />
     <ProjectReference Include="..\Savior.Infrastructure\Savior.Infrastructure.csproj" />
   </ItemGroup>

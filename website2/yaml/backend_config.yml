@@ -1,0 +1,41 @@
+# HRMS Backend Configuration (non-secret)
+# This file is NOT encrypted (.enc) and must NOT contain secrets.
+# Secrets live in .env and OpenBao only.
+
+backend:
+  name: savior-api
+  version: "1.0.0"
+  service: savior
+
+kms:
+  url: https://localhost:8200
+  cert_auth_role: hrms
+
+iam:
+  url: http://localhost:8080/realms/hrms
+  client_id: hrms
+  scope: openid profile email roles
+
+postgresql:
+  database_role: database/static-creds/hrms
+  database_config: database/config/hrms-postgres
+  app_role: HRMS
+
+pii:
+  path: appdata/visitor/pii
+  # OpenBao Transit path for PII encryption keys
+  transit_prefix: visitor/pass
+
+certificates:
+  ca_cert:
+    path: backend/certs/ca.crt
+    name: root
+  intermediate_cert:
+    path: backend/certs/ica.crt
+    name: ica
+  client_cert:
+    path: backend/certs/client.crt
+    name: client
+  client_key:
+    path: backend/certs/client.key
+    name: client-key

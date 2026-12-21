@@ -84,14 +84,14 @@ public sealed class UserRepository : IUserStore
 
     public async Task<int> CountAdminsAsync(CancellationToken cancellationToken = default) =>
         await ExecuteScalarAsync(SqlScriptLoader.Load("count_admins"), cancellationToken,
-            new NpgsqlParameter("1", AppRole.TenantAdmin), new NpgsqlParameter("2", AppRole.Admin));
+            new NpgsqlParameter("p1", AppRole.TenantAdmin), new NpgsqlParameter("p2", AppRole.Admin));
 
     public async Task<int> CountUsersAsync(CancellationToken cancellationToken = default) =>
         await ExecuteScalarAsync(SqlScriptLoader.Load("count_users"), cancellationToken);
 
     public async Task<int> CountTenantAdminsAsync(CancellationToken cancellationToken = default) =>
         await ExecuteScalarAsync(SqlScriptLoader.Load("count_tenant_admins"), cancellationToken,
-            new NpgsqlParameter("1", AppRole.TenantAdmin));
+            new NpgsqlParameter("p1", AppRole.TenantAdmin));
 
     public async Task<AppUser> CreateUserAsync(string email, string fullName, string department, string username, string password,
         string role, string profileType, string tenantId, string createdById, CancellationToken cancellationToken = default)
