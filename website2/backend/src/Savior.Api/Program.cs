@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using System.Net.Http;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using Savior.Api.Middleware;
@@ -163,6 +165,20 @@ if (MtlsEnabled)
 }
 builder.Services.AddSaviorInfrastructure(connectionString);
 builder.Services.AddSingleton<IEnumerable<ISaviorModule>>(modules);
+
+// Register PII encryption service (falls back to AES-GCM when OpenBao unavailable)
+builder.Services.AddScoped<IPiiEncryptionService>(sp =>
+{
+    var logger = sp.GetRequiredService<ILogger<PiiEncryptionService>>();
+    return new PiiEncryptionService(
+        new HttpClient { BaseAddress = new Uri("https://localhost:8200") },
+        logger,
+        "https://localhost:8200",   // kms.url
+        "appdata/visitor/pii",      // pii.path
+        "hrms",                     // kms.cert_auth_role
+        "visitor/pass",             // pii.transit_prefix
+        false);                     // mtlsEnabled
+});
 foreach (var module in modules)
     module.RegisterServices(builder.Services);
 

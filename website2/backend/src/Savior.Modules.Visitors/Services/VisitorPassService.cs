@@ -75,6 +75,21 @@ public sealed class VisitorPassService
         }
     }
 
+    public async Task<VisitorPassItem> UpdateAsync(string id, VisitorPassRequest request, string actorId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var updated = await _store.UpdateAsync(id, request, actorId, cancellationToken);
+            return updated;
+        }
+        catch (AppException) { throw; }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to update visitor pass {PassId}", id);
+            throw AppException.Internal("INTERNAL_ERROR", "failed to update visitor pass");
+        }
+    }
+
     public async Task<VisitorPassItem> ConfirmAsync(HttpContext ctx, string actorId, string passId, VisitorPassRequest request, CancellationToken cancellationToken = default)
     {
         try

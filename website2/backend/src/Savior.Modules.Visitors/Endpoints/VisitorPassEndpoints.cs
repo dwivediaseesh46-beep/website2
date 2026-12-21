@@ -35,7 +35,7 @@ public static class VisitorPassEndpoints
                 var actor = await AnyAuthorizer.AuthorizeAsync(ctx, jwt, resolver, ctx.RequestAborted);
                 var tenantId = ctx.GetTenantId();
                 var list = await service.ListAsync(tenantId, ctx.RequestAborted);
-                return FapiResult.Ok(ctx, new { ok = true, passes = list, count = list.Count }, 200, ("passes", list));
+                return FapiResult.OkMirrored(ctx, new { ok = true, passes = list, count = list.Count }, 200, ("passes", list));
             }
             case "POST":
             {
